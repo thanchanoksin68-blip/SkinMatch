@@ -290,7 +290,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_01.jpeg",
+    "image_url": "/uploads/products/product_01.jpeg",
     "full_inci": "Aqua/​Water, Glycerin, Cetearyl Alcohol, PEG-40 Stearate, Stearyl Alcohol, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Glyceryl Stearate, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Tocopherol, Phytosphingosine, Xanthan Gum, Cetyl Alcohol, Polysorbate 20, Ethylhexylglycerin"
   },
   {
@@ -321,7 +321,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_02.jpeg",
+    "image_url": "/uploads/products/product_02.jpeg",
     "full_inci": "Aqua, Cocamidopropyl Betaine, Propylene Glycol, Hydroxypropyl Methylcellulose, Panthenol, Sodium Chloride, Phenoxyethanol, Sodium Benzoate, Disodium EDTA, Sodium Hydroxide, Hydroxypropyl Cyclodextrin, Pantolactone, Tocopheryl Acetate, Glycerin Bio"
   },
   {
@@ -362,7 +362,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_03.jpeg",
+    "image_url": "/uploads/products/product_03.jpeg",
     "full_inci": "Aqua/​Water, Sodium Lauroyl Sarcosinate, Cocamidopropyl Hydroxysultaine, Glycerin, Niacinamide, Gluconolactone, Sodium Methyl Cocoyl Taurate, PEG-150 Pentaerythrityl Tetrastearate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Calcium Gluconate, Salicylic Acid, Sodium Benzoate, Sodium Lauroyl Lactylate, Cholesterol, Phenoxyethanol, Disodium EDTA, Tetrasodium EDTA, Hydrolyzed Hyaluronic Acid, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin"
   },
   {
@@ -397,7 +397,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_04.jpeg",
+    "image_url": "/uploads/products/product_04.jpeg",
     "full_inci": "Water, Glycerin, Cetearyl Alcohol, Panthenol, Niacinamide, Pantolactone, Xanthan Gum, Sodium Cocoyl Isethionate, Sodium Benzoate, Citric Acid"
   },
   {
@@ -434,7 +434,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_05.jpeg",
+    "image_url": "/uploads/products/product_05.jpeg",
     "full_inci": "Water, Sodium Laureth Sulfate, Peg-8, Coco-Betaine, Hexylene Glycol, Sodium Chloride, Peg-120 Methyl Glucose Dioleate, Zinc Pca, Sodium Hydroxide, Citric Acid, Sodium Benzoate, Phenoxyethanol, Caprylyl Glycol, Parfum/​Fragrance"
   },
   {
@@ -465,7 +465,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_06.jpeg",
+    "image_url": "/uploads/products/product_06.jpeg",
     "full_inci": "Aqua (Water, Eau), Sodium Cocoamphoacetate, Propanediol, Sodium Lauroyl Sarcosinate, Citric Acid, Coco-Glucoside, Glyceryl Oleate, Sodium Citrate, PEG-90 Glyceryl Isostearate, Mannitol, Xylitol, Laureth-2, Rhamnose, Fructooligosaccharides, Tocopherol, Hydrogenated Palm Glycerides Citrate"
   },
   {
@@ -513,7 +513,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_07.jpeg",
+    "image_url": "/uploads/products/product_07.jpeg",
     "full_inci": "Water, Niacinamide, Butylene Glycol, Ethoxydiglycol, Dipropylene Glycol, Zinc Pca, Phenoxyethanol, Acacia Senegal Gum, Xanthan Gum, Dipotassium Glycyrrhizate, Salicylic Acid, Chlorphenesin, Disodium EDTA, Glycerin, Aloe Barbadensis Leaf Juice, Panthenol, Maltodextrin, Hamamelis Virginiana (Witch Hazel) Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Centella Asiatica Extract, Sodium Benzoate, Potassium Sorbate, Citric Acid"
   },
   {
@@ -545,7 +545,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_08.jpeg",
+    "image_url": "/uploads/products/product_08.jpeg",
     "full_inci": "Water, Glycerin, Butylene Glycol, Centella Asiatica Extract, 1,2-Hexanediol, Cellulose Gum, Ethylhexylglycerin"
   },
   {
@@ -579,7 +579,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_09.jpeg",
+    "image_url": "/uploads/products/product_09.jpeg",
     "full_inci": "Water, Butylene Glycol, Glycerin, Disodium Succinate, Hydrolyzed Hyaluronic Acid, Hydroxyethylcellulose, Methylparaben, Ppg-10 Methyl Glucose Ether, Sodium Acetylated Hyaluronate, Sodium Hyaluronate, Succinic Acid"
   },
   {
@@ -622,7 +622,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_10.jpeg",
+    "image_url": "/uploads/products/product_10.jpeg",
     "full_inci": "Aqua/​Water/​Eau, Propanediol, Dimethicone, Cetearyl Ethylhexanoate, Niacinamide, Ammonium Polyacryloyldimethyl Taurate, Dipotassium Glycyrrhizate, Hydrogenated Lecithin, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Cetearyl Alcohol, Behentrimonium Methosulfate, Dimethiconol, Lecithin, Sodium Citrate, Retinol, Sodium Hyaluronate, Sodium Lauroyl Lactylate, Cholesterol, Phenoxyethanol, Alcohol, Isopropyl Myristate, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Pentylene Glycol, Phytosphingosine, Xanthan Gum, Polysorbate 20, Ethylhexylglycerin (Code F.Ll. D233672/​1)"
   },
   {
@@ -668,7 +668,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_11.jpeg",
+    "image_url": "/uploads/products/product_11.jpeg",
     "full_inci": "Aqua/​Water, Alcohol Denat, Propanediol, Glycolic Acid, Niacinamide, Dimethyl Isosorbide, Pentylene Glycol, Salicylic Acid, Sodium Hydroxide, PEG-60 Hydrogenated Castor Oil, Hydroxyethylpiperazine Ethane Sulfonic Acid, Citric Acid, PEG-30 Glyceryl Cocoate, Capryloyl Salicylic Acid, Biosaccharide Gum-1, Maltodextrin, Phytic Acid, Polyquaternium-10, Parfum/​Fragrance"
   },
   {
@@ -714,7 +714,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_12.jpeg",
+    "image_url": "/uploads/products/product_12.jpeg",
     "full_inci": "Aqua, Glycerin, Alcohol Denat, Cetyl Alcohol, Dibutyl Adipate, Caprylic/​Capric Triglyceride, Dicaprylyl Carbonate, Propylheptyl Caprylate, Isobutylamido Thiazolyl Resorcinol, Sodium Hyaluronate, Tocopherol, Sodium Stearoyl Glutamate, Dimethicone, Carbomer, Phenoxyethanol, Ethylhexylglycerin, Trisodium EDTA, Sodium Hydroxide, Sodium Chloride, Parfum"
   },
   {
@@ -753,7 +753,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_13.jpeg",
+    "image_url": "/uploads/products/product_13.jpeg",
     "full_inci": "Water, Glycerin, Betaine, Phenoxyethanol, Saccharide Isomerate, Isononyl Isononanoate, Carbomer, Sodium Acrylate/​Sodium Acryloyldimethyl Taurate Copolymer, Isohexadecane, Potassium Hydroxide, Chlorphenesin, Disodium EDTA, Polysorbate 80, Butyrospermum Parkii (Shea)- Butter, Centella Asiatica Leaf Extract, Sorbitan Oleate, Hydrolyzed Hyaluronic Acid, Tocopheryl Acetate, Aloe Barbadensis Leaf Extract, Citric Acid, Sodium Citrate, Butylene Glycol, Alteromonas Ferment Extract, Sodium Benzoate"
   },
   {
@@ -797,7 +797,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_14.jpeg",
+    "image_url": "/uploads/products/product_14.jpeg",
     "full_inci": "Deionized Water, Caprylic/​Capric Triglycerides, Cetearyl Alcohol, Glyceryl Stearate, PEG-40 Stearate, Ceteareth-20, Camellia Sinensis Leaf Extract, Niacinamide, Propanediol, Squalane, Hydrogenated Lecithin, Phytosterols, Ceramide NP, Ceramide NG, Ceramide AP, Glyceryl Glucoside, Isoamyl Laurate, Saccharomyces Ferment, Lauroyl Lysine, Xylitylglucoside, Anhydroxylitol, Xylitol, Sodium Polyacrylate, Hydrolyzed Jojoba Esters, Saccharide Isomerate, Phenoxyethanol, Ethylhexylglycerin, Carrageenan, Dimethicone, Disodium EDTA, Butylated Hydroxytoluene"
   },
   {
@@ -827,7 +827,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_15.jpeg",
+    "image_url": "/uploads/products/product_15.jpeg",
     "full_inci": "Aqua, Olea Europaea, Glycerin, Pentylene Glycol, Palm Glycerides, Olus, Hydrogenated Lecithin, Squalane, Betaine, Palmitamide Mea, Sarcosine, Acetamide Mea, Hydroxyethylcellulose, Sodium Carbomer, Carbomer, Xanthan Gum"
   },
   {
@@ -866,7 +866,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_16.jpeg",
+    "image_url": "/uploads/products/product_16.jpeg",
     "full_inci": "Aqua/​Water, Glycerin, Caprylic/​Capric Triglyceride, Cetearyl Alcohol, Cetyl Alcohol, Dimethicone, Phenoxyethanol, Polysorbate 20, Behentrimonium Methosulfate, Polyglyceryl-3 Diisostearate, Sodium Lauroyl Lactylate, Ethylhexylglycerin, Potassium Phosphate, Disodium EDTA, Dipotassium Phosphate, Ceramide NP, Ceramide AP, Phytosphingosine, Cholesterol, Xanthan Gum, Carbomer, Sodium Hyaluronate, Tocopherol, Ceramide EOP"
   },
   {
@@ -908,7 +908,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_17.jpeg",
+    "image_url": "/uploads/products/product_17.jpeg",
     "full_inci": "Aqua/​Water, Hydrogenated Polyisobutene, Dimethicone, Glycerin, Butyrospermum Parkii Butter/​Shea Butter, Panthenol, Butylene Glycol, Aluminum Starch Octenylsuccinate, Propanediol, Cetyl PEG/​PPG-10/​1 Dimethicone, Trihydroxystearin, Zinc Gluconate, Madecassoside, Manganese Gluconate, Magnesium Sulfate, Disodium EDTA, Copper Gluconate, Acetylated Glycol Stearate, Polyglyceryl-4 Isostearate, Sodium Benzoate, Chlorhexidine Digluconate, Ci 77891/​Titanium Dioxide"
   },
   {
@@ -937,7 +937,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_18.jpeg",
+    "image_url": "/uploads/products/product_18.jpeg",
     "full_inci": "Water, Glycerin, Petrolatum, Dicaprylyl Ether, Dimethicone, Glyceryl Stearate, Cetyl Alcohol, Prunus Amygdalus Dulcis (Sweet Almond) Oil, PEG-30 Stearate, Tocopheryl Acetate, Acrylates/​C10-30 Alkyl Acrylate Crosspolymer, Dimethiconol, Benzyl Alcohol, Phenoxyethanol, Glyceryl Acrylate/​Acrylic Acid Copolymer, Propylene Glycol, Disodium EDTA, Sodium Hydroxide"
   },
   {
@@ -974,7 +974,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_19.jpeg",
+    "image_url": "/uploads/products/product_19.jpeg",
     "full_inci": "Water, Zinc Oxide (Micronized), Titanium Dioxide (Micronized), Isododecane, Neopentyl Glycol Diheptanoate, Butylene Glycol, Propanediol, Dioctyldodeceth-5 Lauroyl Glutamate, Alumina, Ammonium Acryloyldimethyltaurate/​VP Copolymer, Caprylhydroxamic Acid, Glyceryl Stearate, Steareth-21, Steareth-2, PEG-100 Stearate, Phenoxyethanol, Methylpropanediol, Simethicone, Methyl Gluceth-20, Triethanolamine, Carbomer, Ascorbyl Tetraisopalmitate, Dl-Alpha-Tocopheryl Acetate, Xanthan Gum, Sodium Hyaluronate, Saxifraga Sarmentosa Extract"
   },
   {
@@ -1025,7 +1025,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_20.jpeg",
+    "image_url": "/uploads/products/product_20.jpeg",
     "full_inci": "Aqua (Water), Cyclopentasiloxane, Ethylhexyl Salicylate, Octocrylene, Butyl Methoxydibenzoylmethane, Propylene Glycol, Cetyl Alcohol, C12-15 Alkyl Benzoate, Silica, Titanium Dioxide, Zinc Oxide, Dicaprylyl Carbonate, VP/​Hexadecene Copolymer, Glyceryl Stearate, PEG-100 Stearate, Phenoxyethanol, Ethylhexyl Triazone, Polyacrylamide, Chlorphenesin, Niacinamide, C13-14 Isoparaffin, Cetearyl Olivate, Cetearyl Alcohol, Sorbitan Olivate, Acacia Senegal Gum, Potassium Cetyl Phosphate, Tocopheryl Acetate, Disodium EDTA, Xanthan Gum, Coco-Glucoside, Ethylhexylglycerin, Laureth-7, Glycerin, Butylene Glycol, Allantoin, Bisabolol, Aloe Barbadensis Leaf Juice, Salix Nigra (Willow) Bark Extract, Hamamelis Virginiana (Witch Hazel) Leaf Extract, Camellia Sinensis Leaf Extract, Betaine, Palmaria Palmata Extract, Tocopherol, Centella Asiatica Extract, Methicone, 1,2-Hexanediol, Terminalia Ferdinandiana Fruit Extract, Vitis Vinifera (Grape) Seed Extract, Sodium Benzoate, Potassium Sorbate, Calendula Officinalis Flower Extract, Polyglutamic Acid, Melaleuca Alternifolia (Tea Tree) Leaf Extract, Saccharide Isomerate, Geranium Robertianum Extract, Scutellaria Baicalensis Root Extract, Houttuynia Cordata Extract, Citrus Reticulata (Tangerine) Peel Extract, Centaurea Cyanus Flower Extract, Aspalathus Linearis Extract"
   },
   {
@@ -1066,7 +1066,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_21.jpeg",
+    "image_url": "/uploads/products/product_21.jpeg",
     "full_inci": "Purified Water, Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Niacinamide, Coco- Caprylate/​Caprate, Caprylyl Methicone, Diethylhexyl Butamido Triazone, Glycerin, 1.2-Hexanediol, Butylene Glycol, Centella Asiatica Extract"
   },
   {
@@ -1105,7 +1105,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_22.jpeg",
+    "image_url": "/uploads/products/product_22.jpeg",
     "full_inci": "Aqua/​Water/​Eau, Alcohol Denat, Triethyl Citrate, Diisopropyl Sebacate, Silica, Ethylhexyl Salicylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, C12-22 Alkyl Acrylate/​Hydroxyethylacrylate Copolymer, Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate, Perlite, Tocopherol, Caprylic/​Capric Triglyceride, Acrylates/​C10-30 Alkyl Acrylate Crosspolymer, Caprylyl Glycol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Drometrizole Trisiloxane, Hydroxyethylcellulose, Terephthalylidene Dicamphor Sulfonic Acid, Triethanolamine, Trisodium Ethylenediamine Disuccinate, Parfum/​Fragrance"
   },
   {
@@ -1146,7 +1146,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_23.jpeg",
+    "image_url": "/uploads/products/product_23.jpeg",
     "full_inci": "Aqua (Water), Butyl Methoxydibenzoylmethane, Octocrylene, Titanium Dioxide, Ethylhexyl Salicylate, Zinc Oxide, Glycine Soja Phytoplacenta Extract, Glycerin, Phospholipids, Glycereth-26, Aluminium Hydroxide, Hydroxyethyl Urea, Niacinamide, Royal Jelly, Potassium Olivoyl Pca, Galactoarabinan, Sodium Hyaluronate, Phenoxyethanol, Ethylhexylglycerin"
   },
   {
@@ -1184,7 +1184,7 @@ const PRODUCTS = [
       }
     ],
     "accent_color": "#2F5D50",
-    "image_url": "http://localhost:4000/uploads/products/product_24.jpeg",
+    "image_url": "/uploads/products/product_24.jpeg",
     "full_inci": "Aqua, Polymethylsilsesquioxane, Alcohol Denat, Homosalate, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, Octocrylene, Tapioca Starch, Cyclomethicone, Phenylbenzimidazole Sulfonic Acid, Behenyl Alcohol, Cetearyl Alcohol, Methylpropanediol, Silica Dimethyl Silylate, Glycerin, Sodium Stearoyl Glutamate, Acrylates/​C10-30 Alkyl Acrylate Crosspolymer, Sodium Carbomer, Xanthan Gum, Phenoxyethanol, Ethylhexylglycerin, Trisodium EDTA, Sodium Chloride"
   }
 ];

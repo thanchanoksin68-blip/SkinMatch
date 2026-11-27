@@ -29,7 +29,11 @@ export default function ProductBottleArt({
     ? 'transition-[transform,filter] duration-500 ease-unslop motion-safe:group-hover/bottle:scale-[1.08] motion-safe:group-hover/bottle:-translate-y-1 group-hover/bottle:drop-shadow-[0_18px_24px_rgba(31,27,22,0.16)]'
     : 'transition-[transform,filter] duration-500 ease-unslop motion-safe:group-hover:scale-[1.1] motion-safe:group-hover:-translate-y-1.5 group-hover:drop-shadow-[0_14px_18px_rgba(31,27,22,0.16)]';
 
-  if (product?.image_url && !imgFailed) {
+  const normalizedImageUrl = product?.image_url
+    ? String(product.image_url).replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/uploads\/)/i, '$3')
+    : '';
+
+  if (normalizedImageUrl && !imgFailed) {
     return (
       <div
         className={`group/bottle relative flex items-center justify-center overflow-hidden border border-[#1f1b16]/8 bg-white transition-[border-color] duration-300 ease-unslop group-hover:border-[#1f1b16]/16 ${sizeClass}`}
@@ -47,7 +51,7 @@ export default function ProductBottleArt({
         )}
 
         <img
-          src={product.image_url}
+          src={normalizedImageUrl}
           alt={`${product.brand} ${product.name}`}
           loading="lazy"
           onError={() => setImgFailed(true)}

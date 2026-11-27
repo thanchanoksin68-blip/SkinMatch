@@ -71,7 +71,7 @@ const MYSQL_TABLES_SQL = [
     volume_ml INT NOT NULL DEFAULT 50,
     texture VARCHAR(200) NULL,
     accent_color VARCHAR(20) DEFAULT '#2F5D50',
-    image_url TEXT NULL,
+    image_url MEDIUMTEXT NULL,
     suitable_skin_types TEXT NOT NULL,
     target_concerns TEXT NOT NULL,
     description TEXT NULL,
@@ -307,10 +307,22 @@ async function ensureSchemaUpgrades() {
 function escSql(val) {
   if (val === null || val === undefined) return 'NULL';
   if (typeof val === 'number') return String(val);
+  if (val instanceof Date) {
+    const y = val.getFullYear();
+    const mo = String(val.getMonth() + 1).padStart(2, '0');
+    const d = String(val.getDate()).padStart(2, '0');
+    const h = String(val.getHours()).padStart(2, '0');
+    const mi = String(val.getMinutes()).padStart(2, '0');
+    const s = String(val.getSeconds()).padStart(2, '0');
+    return `'${y}-${mo}-${d} ${h}:${mi}:${s}'`;
+  }
   return "'" + String(val).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
 }
 
 async function syncSqlDump() {
+  if (process.env.VERCEL || process.env.DISABLE_SQL_DUMP === 'true') {
+    return;
+  }
   try {
     const users = await query('SELECT * FROM users ORDER BY id ASC');
     const profiles = await query('SELECT * FROM skin_profiles ORDER BY id ASC');
@@ -640,23 +652,46 @@ async function seedIfNeeded() {
   await syncSqlDump();
 }
 
+function buildMysqlSsl(host) {
+  const envSsl = String(process.env.DB_SSL || '').toLowerCase();
+  const isTiDB = String(host || '').toLowerCase().includes('tidbcloud.com');
+  if (envSsl === 'false' || envSsl === '0') return undefined;
+  if (envSsl === 'true' || envSsl === '1' || isTiDB) {
+    return {
+      minVersion: 'TLSv1.2',
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
+    };
+  }
+  return undefined;
+}
+
 async function initMySQL() {
   const host = process.env.DB_HOST || '127.0.0.1';
   const port = Number(process.env.DB_PORT || 3307);
   const user = process.env.DB_USER || 'admin';
   const password = process.env.DB_PASSWORD || '1234';
   const dbName = process.env.DB_NAME || 'skincare_db';
+  const ssl = buildMysqlSsl(host);
 
-  const bootstrapConn = await mysql.createConnection({
-    host,
-    port,
-    user,
-    password
-  });
-  await bootstrapConn.query(
-    `CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-  );
-  await bootstrapConn.end();
+  try {
+    const bootstrapConn = await mysql.createConnection({
+      host,
+      port,
+      user,
+      password,
+      ...(ssl ? { ssl } : {}),
+      connectTimeout: 10000
+    });
+    await bootstrapConn.query(
+      `CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+    );
+    await bootstrapConn.end();
+  } catch (bootstrapErr) {
+    // Allow restricted cloud DB users when the target database already exists
+    if (bootstrapErr.code !== 'ER_DBACCESS_DENIED_ERROR' && bootstrapErr.code !== 'ER_ACCESS_DENIED_ERROR') {
+      throw bootstrapErr;
+    }
+  }
 
   mysqlPool = mysql.createPool({
     host,
@@ -664,8 +699,10 @@ async function initMySQL() {
     user,
     password,
     database: dbName,
+    ...(ssl ? { ssl } : {}),
     waitForConnections: true,
-    connectionLimit: 10,
+    connectionLimit: process.env.VERCEL ? 5 : 10,
+    enableKeepAlive: true,
     charset: 'utf8mb4'
   });
 
@@ -673,18 +710,28 @@ async function initMySQL() {
     await mysqlPool.query(ddl);
   }
 
+  // Ensure products.image_url supports larger inline data URLs on cloud deployments
+  try {
+    await mysqlPool.query('ALTER TABLE products MODIFY COLUMN image_url MEDIUMTEXT NULL');
+  } catch (_err) {
+    // Ignore if already MEDIUMTEXT or engine does not require alteration
+  }
+
   dbState = {
     engine: 'mysql',
     host,
     port,
     database: dbName,
+    sslEnabled: Boolean(ssl),
     cascadeEnabled: true,
     mysqlError: null,
     mysqlFixHint: null
   };
 
   await seedIfNeeded();
-  console.log(`[DB] Connected to MySQL (${host}:${port}/${dbName}) with ON DELETE CASCADE.`);
+  console.log(
+    `[DB] Connected to MySQL/TiDB (${host}:${port}/${dbName}${ssl ? ' · TLS' : ''}) with ON DELETE CASCADE.`
+  );
 }
 
 async function initSQLiteFallback(mysqlErr) {
@@ -722,13 +769,37 @@ async function initSQLiteFallback(mysqlErr) {
   console.warn('[DB] Running with ON DELETE CASCADE & auto-synced skincare_db.sql.');
 }
 
+let initPromise = null;
+
 async function initDatabase() {
   try {
     await initMySQL();
   } catch (err) {
+    // On Vercel serverless (read-only filesystem), surface TiDB/MySQL connection errors directly
+    if (process.env.VERCEL) {
+      dbState = {
+        ...dbState,
+        engine: 'error',
+        mysqlError: err.message
+      };
+      throw err;
+    }
     await initSQLiteFallback(err);
   }
   return dbState;
+}
+
+async function ensureDatabaseReady() {
+  if (dbState.engine === 'mysql' || dbState.engine === 'sqlite-fallback') {
+    return dbState;
+  }
+  if (!initPromise) {
+    initPromise = initDatabase().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
 }
 
 function getDbState() {
@@ -737,6 +808,7 @@ function getDbState() {
 
 module.exports = {
   initDatabase,
+  ensureDatabaseReady,
   initMySQL,
   query,
   syncSqlDump,

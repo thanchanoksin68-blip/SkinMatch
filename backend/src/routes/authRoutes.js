@@ -197,12 +197,28 @@ router.post('/login', async (req, res) => {
   });
 });
 
-// 2. LINE Login OAuth 2.0 Redirect
-router.get('/line', (_req, res) => {
-  const channelId = process.env.LINE_CHANNEL_ID;
+function resolveOriginUrls(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || req.protocol || 'http').split(',')[0].trim();
+  const host = String(req.headers['x-forwarded-host'] || req.get('host') || '').split(',')[0].trim();
+  const requestOrigin = host ? `${proto}://${host}` : '';
+  const vercelOrigin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
+
+  const frontendUrl =
+    process.env.FRONTEND_URL ||
+    (process.env.VERCEL ? requestOrigin || vercelOrigin : 'http://localhost:5173');
   const callbackUrl =
-    process.env.LINE_CALLBACK_URL || 'http://localhost:4000/api/auth/line/callback';
-  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    process.env.LINE_CALLBACK_URL ||
+    (requestOrigin
+      ? `${requestOrigin}/api/auth/line/callback`
+      : 'http://localhost:4000/api/auth/line/callback');
+
+  return { frontendUrl, callbackUrl };
+}
+
+// 2. LINE Login OAuth 2.0 Redirect
+router.get('/line', (req, res) => {
+  const channelId = process.env.LINE_CHANNEL_ID;
+  const { frontendUrl, callbackUrl } = resolveOriginUrls(req);
 
   if (!channelId) {
     return res.redirect(`${frontendUrl}/login?error=missing_line_channel_id`);
@@ -223,9 +239,7 @@ router.get('/line', (_req, res) => {
 // 3. LINE Login OAuth 2.0 Callback
 router.get('/line/callback', async (req, res) => {
   const { code, error, error_description } = req.query;
-  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-  const callbackUrl =
-    process.env.LINE_CALLBACK_URL || 'http://localhost:4000/api/auth/line/callback';
+  const { frontendUrl, callbackUrl } = resolveOriginUrls(req);
 
   if (error || !code) {
     const msg = encodeURIComponent(error_description || error || 'ยกเลิกการเข้าสู่ระบบด้วย LINE');

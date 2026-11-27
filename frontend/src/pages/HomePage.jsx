@@ -7,7 +7,7 @@ import SiteReviewsSection from '../components/SiteReviewsSection';
 import { useScrollOffset, parallaxShift } from '../hooks/useParallax';
 import { STEP_CATEGORIES } from '../constants/skinOptions';
 
-const API_ORIGIN = 'http://localhost:4000';
+const API_ORIGIN = '';
 
 const HERO_PROFILES = [
   {

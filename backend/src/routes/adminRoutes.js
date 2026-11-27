@@ -356,7 +356,7 @@ router.post('/reconnect-mysql', async (_req, res) => {
   }
 });
 
-// POST /api/admin/upload-image — Upload product image file into backend/public/uploads/products
+// POST /api/admin/upload-image — Upload product image (local disk in dev, inline Data URL on Vercel serverless)
 router.post('/upload-image', async (req, res) => {
   const { filename = 'product.jpg', dataUrl = '' } = req.body || {};
   const match = String(dataUrl).match(/^data:image\/(png|jpe?g|webp|avif);base64,(.+)$/i);
@@ -373,6 +373,17 @@ router.post('/upload-image', async (req, res) => {
       .replace(/[^a-zA-Z0-9_-]/g, '_')
       .slice(0, 40) || 'product';
   const storedName = `${safeBase}_${Date.now()}.${ext}`;
+
+  // Vercel serverless filesystem is read-only: store validated Data URL directly in DB (MEDIUMTEXT)
+  if (process.env.VERCEL) {
+    if (String(dataUrl).length > 3 * 1024 * 1024) {
+      return res
+        .status(400)
+        .json({ error: 'ไฟล์รูปภาพใหญ่เกิน 2MB กรุณาย่อขนาดรูปก่อนอัปโหลด หรือใช้ลิงก์ URL รูปภาพ' });
+    }
+    return res.status(201).json({ imageUrl: String(dataUrl), filename: storedName });
+  }
+
   const uploadDir = path.join(__dirname, '../../public/uploads/products');
   if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
@@ -381,8 +392,13 @@ router.post('/upload-image', async (req, res) => {
   const buffer = Buffer.from(match[2], 'base64');
   fs.writeFileSync(path.join(uploadDir, storedName), buffer);
 
-  const port = Number(process.env.PORT || 4000);
-  const imageUrl = `http://localhost:${port}/uploads/products/${storedName}`;
+  // Also mirror into frontend/public/uploads/products if present so Vite serves it too
+  const frontendUploadDir = path.join(__dirname, '../../../frontend/public/uploads/products');
+  if (fs.existsSync(frontendUploadDir)) {
+    fs.writeFileSync(path.join(frontendUploadDir, storedName), buffer);
+  }
+
+  const imageUrl = `/uploads/products/${storedName}`;
   res.status(201).json({ imageUrl, filename: storedName });
 });
 
